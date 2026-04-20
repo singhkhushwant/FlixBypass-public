@@ -2,6 +2,11 @@
 
 A browser extension that bypasses Netflix household verification for uninterrupted streaming.
 
+## Store Listings
+
+- [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/flixbypass/)
+- [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ddfiepkngijjpldbjlhpidhefgledmia)
+
 ## Project Structure
 
 ```
@@ -29,13 +34,14 @@ FlixBypass/
 You can either clone this repository or simply download the pre-packaged zip files directly from the repository.
 
 ### Chrome & Edge
-1. Download `FlixBypass-chrome.zip` (or `FlixBypass-edge.zip` for Edge) from this repository.
+1. Download `FlixBypass-chrome.zip` (or `FlixBypass-edge.zip` for Edge) from this repository, or install directly from the [Edge Add-ons Store](https://microsoftedge.microsoft.com/addons/detail/ddfiepkngijjpldbjlhpidhefgledmia).
 2. Extract the downloaded `.zip` file into a folder on your computer.
 3. Open your browser and navigate to `chrome://extensions/` (or `edge://extensions/` for Edge).
 4. Enable **Developer mode** (usually a toggle in the top right).
 5. Click **Load unpacked** and select the extracted folder.
 
 ### Firefox
+Install directly from the [Firefox Add-ons Store](https://addons.mozilla.org/en-US/firefox/addon/flixbypass/), or load it manually:
 1. Download `FlixBypass-firefox.zip` from this repository.
 2. Extract the downloaded `.zip` file into a folder on your computer.
 3. Open Firefox and navigate to `about:debugging#/runtime/this-firefox`.
