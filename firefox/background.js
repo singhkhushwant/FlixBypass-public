@@ -1,22 +1,23 @@
 // FlixBypass - Background Script (Firefox)
 // Injects the content script on all Netflix pages.
-// Also uses webRequest API (available in Firefox MV3) as an additional defense layer.
 
 const CONTENT_SCRIPT_FILE = 'content.js';
 const STORAGE_KEY = 'extensionEnabled';
-const GRAPHQL_URL = 'web.prod.cloud.netflix.com/graphql';
-
-const HOUSEHOLD_MARKERS = [
-    'household',
-    'in-home',
-    'inhome',
-    'setlocationcontext',
-    'householdstatus',
-    'updatememberstate',
-    'memberstatus'
-];
 
 let isExtensionEnabled = true;
+let donatePageChecked = false;
+
+async function showDonatePageOnce() {
+    if (donatePageChecked) return;
+    donatePageChecked = true;
+    const api = typeof browser !== 'undefined' ? browser : chrome;
+    const key = 'donatePageShown_v1.1';
+    const data = await api.storage.local.get(key);
+    if (!data[key]) {
+        api.tabs.create({ url: api.runtime.getURL('update.html') });
+        api.storage.local.set({ [key]: true });
+    }
+}
 
 // --- State Management ---
 
@@ -57,6 +58,7 @@ async function injectContentScript(tabId) {
 function handleNavigation(tabId, url) {
     if (!isExtensionEnabled) return;
     if (!url || !url.includes('netflix.com')) return;
+    showDonatePageOnce();
     injectContentScript(tabId);
 }
 
@@ -93,61 +95,6 @@ chrome.storage.onChanged.addListener((changes, namespace) => {
     }
 });
 
-// --- webRequest Defense Layer (Firefox MV3 exclusive) ---
-// Blocks GraphQL requests containing household markers at the browser level.
-// This is IN ADDITION to declarativeNetRequest rules and fetch/XHR patching.
-
-try {
-    const api = typeof browser !== 'undefined' ? browser : chrome;
-    if (api.webRequest && api.webRequest.onBeforeRequest) {
-        api.webRequest.onBeforeRequest.addListener(
-            function (details) {
-                if (!isExtensionEnabled) return {};
-
-                // Check if this is a GraphQL request to Netflix
-                if (details.url && details.url.includes(GRAPHQL_URL)) {
-                    // Try to read the request body for household markers
-                    if (details.requestBody) {
-                        let bodyText = '';
-
-                        if (details.requestBody.raw) {
-                            try {
-                                const decoder = new TextDecoder('utf-8');
-                                for (const element of details.requestBody.raw) {
-                                    if (element.bytes) {
-                                        bodyText += decoder.decode(element.bytes);
-                                    }
-                                }
-                            } catch (e) { /* ignore decode errors */ }
-                        }
-
-                        if (details.requestBody.formData) {
-                            bodyText += JSON.stringify(details.requestBody.formData);
-                        }
-
-                        if (bodyText) {
-                            const lower = bodyText.toLowerCase();
-                            for (const marker of HOUSEHOLD_MARKERS) {
-                                if (lower.includes(marker)) {
-                                    console.log(`[FlixBypass] webRequest blocked household request (marker: ${marker})`);
-                                    return { cancel: true };
-                                }
-                            }
-                        }
-                    }
-                }
-                return {};
-            },
-            { urls: ["*://web.prod.cloud.netflix.com/*"] },
-            ["blocking", "requestBody"]
-        );
-        console.log("[FlixBypass] webRequest defense layer active.");
-    }
-} catch (e) {
-    // webRequest blocking may not be available in all Firefox builds
-    console.log("[FlixBypass] webRequest blocking not available, using other layers.");
-}
-
 // --- Tab Check ---
 
 async function checkAllTabs() {
@@ -160,7 +107,13 @@ async function checkAllTabs() {
 
 // --- Init ---
 
-chrome.runtime.onInstalled.addListener(async () => { await updateEnabledState(); });
+chrome.runtime.onInstalled.addListener(async (details) => {
+    // Browser updates also fire onInstalled; only record our own install/update.
+    if (details.reason === 'install' || details.reason === 'update') {
+        await chrome.storage.local.set({ installReason: details.reason });
+    }
+    await updateEnabledState();
+});
 chrome.runtime.onStartup.addListener(async () => { await updateEnabledState(); });
 updateEnabledState();
 console.log("FlixBypass background script loaded (Firefox).");

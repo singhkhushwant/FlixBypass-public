@@ -1,8 +1,23 @@
+// FlixBypass - Background Script (Safari)
+// Injects the content script on all Netflix pages.
+// The content script handles everything: fetch interception on /watch, modal removal on /browse.
 
 const CONTENT_SCRIPT_FILE = 'content.js';
 const STORAGE_KEY = 'extensionEnabled';
 
 let isExtensionEnabled = true;
+let donatePageChecked = false;
+
+async function showDonatePageOnce() {
+    if (donatePageChecked) return;
+    donatePageChecked = true;
+    const key = 'donatePageShown_v1.1';
+    const data = await chrome.storage.local.get(key);
+    if (!data[key]) {
+        chrome.tabs.create({ url: chrome.runtime.getURL('update.html') });
+        chrome.storage.local.set({ [key]: true });
+    }
+}
 
 async function updateEnabledState() {
     try {
@@ -34,6 +49,7 @@ async function injectContentScript(tabId) {
 function handleNavigation(tabId, url) {
     if (!isExtensionEnabled) return;
     if (!url || !url.includes('netflix.com')) return;
+    showDonatePageOnce();
     injectContentScript(tabId);
 }
 
@@ -76,7 +92,13 @@ async function checkAllTabs() {
     } catch (e) { console.error("[checkAllTabs]", e); }
 }
 
-chrome.runtime.onInstalled.addListener(async () => { await updateEnabledState(); });
+chrome.runtime.onInstalled.addListener(async (details) => {
+    // Browser updates also fire onInstalled; only record our own install/update.
+    if (details.reason === 'install' || details.reason === 'update') {
+        await chrome.storage.local.set({ installReason: details.reason });
+    }
+    await updateEnabledState();
+});
 chrome.runtime.onStartup.addListener(async () => { await updateEnabledState(); });
 updateEnabledState();
 console.log("FlixBypass background script loaded.");

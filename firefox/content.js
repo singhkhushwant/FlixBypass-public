@@ -2,10 +2,6 @@
 if (!window._flixBypassContentLoaded) {
     window._flixBypassContentLoaded = true;
 
-    // Since GraphQL is blocked globally by the static rule,
-    // the household modal should rarely/never appear.
-    // This is just a safety net for edge cases.
-
     const HOUSEHOLD_MODAL_TEXTS = ['household', 'update your netflix household'];
 
     function removeIfHousehold(element) {

@@ -20,7 +20,9 @@
 		B10000C5 /* popup.html in Resources */ = {isa = PBXBuildFile; fileRef = B1F000C5 /* popup.html */; };
 		B10000C6 /* popup.css in Resources */ = {isa = PBXBuildFile; fileRef = B1F000C6 /* popup.css */; };
 		B10000C7 /* popup.js in Resources */ = {isa = PBXBuildFile; fileRef = B1F000C7 /* popup.js */; };
-		B10000C8 /* rules.json in Resources */ = {isa = PBXBuildFile; fileRef = B1F000C8 /* rules.json */; };
+		B10000CD /* update.html in Resources */ = {isa = PBXBuildFile; fileRef = B1F000CD /* update.html */; };
+		B10000CE /* update.css in Resources */ = {isa = PBXBuildFile; fileRef = B1F000CE /* update.css */; };
+		B10000CF /* update.js in Resources */ = {isa = PBXBuildFile; fileRef = B1F000CF /* update.js */; };
 		B10000C9 /* icon16.png in Resources */ = {isa = PBXBuildFile; fileRef = B1F000C9 /* icon16.png */; };
 		B10000CA /* icon32.png in Resources */ = {isa = PBXBuildFile; fileRef = B1F000CA /* icon32.png */; };
 		B10000CB /* icon48.png in Resources */ = {isa = PBXBuildFile; fileRef = B1F000CB /* icon48.png */; };
@@ -70,7 +72,9 @@
 		B1F000C5 /* popup.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = popup.html; sourceTree = "<group>"; };
 		B1F000C6 /* popup.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = popup.css; sourceTree = "<group>"; };
 		B1F000C7 /* popup.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = popup.js; sourceTree = "<group>"; };
-		B1F000C8 /* rules.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = rules.json; sourceTree = "<group>"; };
+		B1F000CD /* update.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = update.html; sourceTree = "<group>"; };
+		B1F000CE /* update.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = update.css; sourceTree = "<group>"; };
+		B1F000CF /* update.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = update.js; sourceTree = "<group>"; };
 		B1F000C9 /* icon16.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon16.png; sourceTree = "<group>"; };
 		B1F000CA /* icon32.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon32.png; sourceTree = "<group>"; };
 		B1F000CB /* icon48.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = icon48.png; sourceTree = "<group>"; };
@@ -148,7 +152,9 @@
 				B1F000C5 /* popup.html */,
 				B1F000C6 /* popup.css */,
 				B1F000C7 /* popup.js */,
-				B1F000C8 /* rules.json */,
+				B1F000CD /* update.html */,
+				B1F000CE /* update.css */,
+				B1F000CF /* update.js */,
 				B1G000B2 /* icons */,
 			);
 			path = Resources;
@@ -272,7 +278,9 @@
 				B10000C5 /* popup.html in Resources */,
 				B10000C6 /* popup.css in Resources */,
 				B10000C7 /* popup.js in Resources */,
-				B10000C8 /* rules.json in Resources */,
+				B10000CD /* update.html in Resources */,
+				B10000CE /* update.css in Resources */,
+				B10000CF /* update.js in Resources */,
 				B10000C9 /* icon16.png in Resources */,
 				B10000CA /* icon32.png in Resources */,
 				B10000CB /* icon48.png in Resources */,
@@ -436,7 +444,7 @@
 				CODE_SIGN_ENTITLEMENTS = FlixBypass/FlixBypass.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -448,7 +456,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.FlixBypass;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -464,7 +472,7 @@
 				CODE_SIGN_ENTITLEMENTS = FlixBypass/FlixBypass.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -476,7 +484,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.FlixBypass;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_EMIT_LOC_STRINGS = YES;
@@ -489,7 +497,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = "FlixBypass Extension/FlixBypass_Extension.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -501,7 +509,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -518,7 +526,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = "FlixBypass Extension/FlixBypass_Extension.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -530,7 +538,7 @@
 					"@executable_path/../Frameworks",
 					"@executable_path/../../../../Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 2.0;
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
