@@ -41,7 +41,7 @@ FlixBypass/
 You can either clone this repository or simply download the pre-packaged zip files directly from the repository.
 
 ### Chrome & Edge
-1. Download `FlixBypass-chrome.zip` (or `FlixBypass-edge.zip` for Edge) from this repository, or install directly from the [Edge Add-ons Store](https://microsoftedge.microsoft.com/addons/detail/ddfiepkngijjpldbjlhpidhefgledmia).
+1. Download `FlixBypass-chrome.zip` (or `FlixBypass-edge.zip` for Edge) from this repository.
 2. Extract the downloaded `.zip` file into a folder on your computer.
 3. Open your browser and navigate to `chrome://extensions/` (or `edge://extensions/` for Edge).
 4. Enable **Developer mode** (usually a toggle in the top right).
