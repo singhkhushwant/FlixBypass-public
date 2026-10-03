@@ -5,7 +5,6 @@ A browser extension that bypasses Netflix household verification for uninterrupt
 ## Store Listings
 
 - [Firefox Add-ons](https://addons.mozilla.org/en-US/firefox/addon/flixbypass/)
-- [Edge Add-ons](https://microsoftedge.microsoft.com/addons/detail/ddfiepkngijjpldbjlhpidhefgledmia)
 
 ## What's New in v2.0
 
